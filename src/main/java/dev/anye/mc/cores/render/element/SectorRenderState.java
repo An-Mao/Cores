@@ -2,6 +2,8 @@ package dev.anye.mc.cores.render.element;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.logging.LogUtils;
+
+import dev.anye.mc.cores.render.GuiPipelines;
 import dev.anye.mc.cores.render.Render2DHelper;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
@@ -38,7 +40,9 @@ public record SectorRenderState(
 	private static final Logger LOGGER = LogUtils.getLogger();
 
 	public SectorRenderState(Matrix3x2fStack pose, int x, int y, int outerRadius, double startArc, double endArc, int color, @Nullable ScreenRectangle scissorArea, @Nullable ScreenRectangle bounds) {
-		this(GuiPipeline.of(()->RenderPipelines.debugPrimitive(new RenderPipelines.DebugPrimitiveParameters( DebugPrimitiveRenderPipelineVariant.TRIANGLE_FAN,null))), TextureSetup.noTexture(), pose, x, y, outerRadius, startArc, endArc, color, scissorArea, bounds);
+		this(
+				GuiPipelines.FAN,
+				TextureSetup.noTexture(), pose, x, y, outerRadius, startArc, endArc, color, scissorArea, bounds);
 	}
 
 	@Override

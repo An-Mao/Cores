@@ -17,7 +17,13 @@ public final class CoresRegs {
 	private static final Logger LOGGER = LogUtils.getLogger();
 	public static final String Pack = "dev.anye.mc.register";
 	public static final Map<String, IEntityRender> ENTITY_RENDER_REG = new HashMap<>();
-	private CoresRegs(){}
+
+	private CoresRegs() {
+	}
+
+	static {
+		//ENTITY_RENDER_REG.put("test", CoresRegs::render);
+	}
 
 	public static void render(LivingEntity livingEntity, LivingEntityRenderState renderState, LivingEntityRenderer<LivingEntity,?,?> renderer, SubmitNodeCollector submitNodeCollector, PoseStack poseStack){
 			poseStack.pushPose();

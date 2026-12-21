@@ -1,6 +1,8 @@
 package dev.anye.mc.cores.render.element;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
+
+import dev.anye.mc.cores.render.GuiPipelines;
 import dev.anye.mc.cores.render.Render2DHelper;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
@@ -42,7 +44,7 @@ public record SectorXRenderState(
 			Matrix3x2fStack pose, int x, int y, int innerRadiusX, int innerRadiusY, int outerRadiusX, int outerRadiusY, double startArc, double endArc, int color,
 			@Nullable ScreenRectangle scissorArea,
 			@Nullable ScreenRectangle bounds) {
-		this(GuiPipeline.of(()->RenderPipelines.debugPrimitive(new RenderPipelines.DebugPrimitiveParameters( DebugPrimitiveRenderPipelineVariant.QUADS,null))), TextureSetup.noTexture(), pose, x, y, innerRadiusX, innerRadiusY, outerRadiusX, outerRadiusY, startArc, endArc, color, scissorArea, bounds);
+		this(GuiPipelines.QUADS, TextureSetup.noTexture(), pose, x, y, innerRadiusX, innerRadiusY, outerRadiusX, outerRadiusY, startArc, endArc, color, scissorArea, bounds);
 	}
 
 
