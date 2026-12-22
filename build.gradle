@@ -18,6 +18,11 @@ base.archivesName = mod_id
 // Mojang ships Java 25 to end users in 26.1+, so your mod should target Java 25.
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
 // Include generated resources
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
@@ -51,6 +56,10 @@ repositories {
         dirs 'libs'
     }
     mavenLocal()
+	
+    maven {
+        url = uri("https://maven.anye.dev/maven")
+    }
     minecraft.mavenizer(it) // In Kotlin, it = this
     maven fg.forgeMaven
     maven fg.minecraftLibsMaven
@@ -131,11 +140,24 @@ tasks.named('jar', Jar) {
 }
 
 publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            groupId = project.group.toString()
+            artifactId = mod_id
+            version = project.version.toString()
+        }
+    }
     repositories {
-        maven { url = project.layout.projectDirectory.dir('mcmodsrepo').asFile.toURI() }
+        maven {
+            name = 'LocalDir'
+            url = layout.buildDirectory.dir('repo')
+        }
     }
-    publications.register('mavenJava', MavenPublication) {
-        artifact tasks.named("jar")
-        artifact tasks.named("jarJar")
-    }
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.addBooleanOption('Xdoclint:none', true)
 }
