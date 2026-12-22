@@ -58,7 +58,7 @@ repositories {
     mavenLocal()
 	
     maven {
-        url = uri("https://maven.anye.dev/maven")
+        url = uri("https://maven.anye.dev/public")
     }
     minecraft.mavenizer(it) // In Kotlin, it = this
     maven fg.forgeMaven
