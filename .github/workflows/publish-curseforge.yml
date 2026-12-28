@@ -70,6 +70,7 @@ jobs:
       - name: Publish to CurseForge and Modrinth
         uses: Kira-NT/mc-publish@v3
         with:    
+          version-type: release
           changelog: |
             Automated release: ${{ steps.version.outputs.version }}
 
