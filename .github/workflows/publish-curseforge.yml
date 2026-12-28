@@ -37,7 +37,7 @@ jobs:
         id: version
         shell: bash
         run: |
-          VERSION=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*([^[:space:]]+).*$/\1/p' gradle.properties | head -n 1)
+          VERSION=$(./gradlew -q properties | awk -F': ' '$1 == "version" {print $2; exit}')
 
           if [ -z "$VERSION" ]; then
             echo "::error::version not found in gradle.properties"
