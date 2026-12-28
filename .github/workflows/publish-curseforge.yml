@@ -3,8 +3,6 @@ name: Publish to CurseForge
 
 on:
   push:
-    branches:
-      - master
     paths:
       - 'gradle.properties'
   workflow_dispatch:
