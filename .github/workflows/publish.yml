@@ -24,7 +24,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "25"
           cache: gradle
 
       - name: Setup Gradle
@@ -34,21 +34,25 @@ jobs:
         id: version
         shell: bash
         run: |
-            VERSION=$(./gradlew -q properties | awk -F': ' '$1 == "version" {print $2; exit}')
-  
-            if [ -z "$VERSION" ] || [ "$VERSION" = "unspecified" ]; then
-              echo "::error::无法读取 Gradle 项目版本，请检查 gradle.properties"
-              exit 1
-            fi
-  
-            echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-            echo "Publishing version: $VERSION"
-  
+          VERSION=$(./gradlew -q properties | awk -F': ' '$1 == "version" {print $2; exit}')
+
+          if [ -z "$VERSION" ] || [ "$VERSION" = "unspecified" ]; then
+            echo "::error::无法读取 Gradle 项目版本，请检查 gradle.properties"
+            exit 1
+          fi
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Publishing version: $VERSION"
+
+      - name: Clean Build
+        shell: bash
+        run: |
+          ./gradlew --no-daemon clean
 
       - name: Build Maven Repository
         shell: bash
         run: |
-          ./gradlew --no-daemon clean test publish
+          ./gradlew --no-daemon test publish
 
           VERSION="${{ steps.version.outputs.version }}"
 
