@@ -36,6 +36,9 @@ public class CWidgetDropDownSelectBox extends CWidgetBaseCore<CWidgetDropDownSel
         this.pages = getPages(dataList.size(),line);
         this.nowPage = 1;
     }
+    public int dataSize(){
+        return dataList.size();
+    }
 
     public int getPages(int number , int line){
         if (number == 0){

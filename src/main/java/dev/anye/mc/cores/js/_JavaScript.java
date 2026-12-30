@@ -1,4 +1,4 @@
-package dev.anye.core.javascript;
+package dev.anye.mc.cores.js;
 
 import java.io.FileNotFoundException;
 import java.io.FileReader;
@@ -6,7 +6,7 @@ import java.io.Reader;
 import java.util.HashMap;
 import java.util.Map;
 
-public abstract class  _JavaScript<T extends _JavaScript<T>> implements _IJS{
+public abstract class  _JavaScript<T extends _JavaScript<T>> implements _IJS {
     private final boolean cache;
     private final HashMap<String, Reader> fileTemp = new HashMap<>();
     public _JavaScript(boolean cache){

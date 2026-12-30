@@ -22,7 +22,7 @@ public class CWidgetHotbar extends CWidgetBaseCore<CWidgetHotbar>{
         for (int r = 0; r < 8; r++) {
             int x = boundingBox.getX() + (r +1)* slotWidth + r * lineSize;
             int y = boundingBox.getY();
-            guiGraphics.fill(x, y, x +lineSize, y + slotHeight, this.borderColor.UsualColor());
+            guiGraphics.fill(x, y, x +lineSize, y + slotHeight, this.borderColor.normal().leftTopColor());
         }
 
     }

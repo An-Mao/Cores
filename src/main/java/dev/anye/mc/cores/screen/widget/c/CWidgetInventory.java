@@ -22,13 +22,13 @@ public class CWidgetInventory extends CWidgetBaseCore<CWidgetInventory>{
         for (int l = 0; l < 2; l++) {
             int x = boundingBox.getX();
             int y = boundingBox.getY() + (l + 1) * slotHeight + l * lineSize;
-            guiGraphics.fill(x, y, x + boundingBox.getW(), y + lineSize, this.borderColor.UsualColor());
+            guiGraphics.fill(x, y, x + boundingBox.getW(), y + lineSize, this.borderColor.normal().leftTopColor());
 
         }
         for (int r = 0; r < 8; r++) {
             int x = boundingBox.getX() + (r +1)* slotWidth + r * lineSize;
             int y = boundingBox.getY();
-            guiGraphics.fill(x, y, x + lineSize, y + boundingBox.getH(), this.borderColor.UsualColor());
+            guiGraphics.fill(x, y, x + lineSize, y + boundingBox.getH(), this.borderColor.normal().leftTopColor());
         }
 
     }

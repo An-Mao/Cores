@@ -24,8 +24,8 @@ public class RangedAttributeMixin {
         if (MixinConfigs.EnableFixAttributes){
             AttributeData attributeData = Configs.attribute.getConfig(pDescriptionId);
             if (attributeData != null){
-                this.minValue = attributeData.getMin();
-                this.maxValue = attributeData.getMax();
+                this.minValue = attributeData.min();
+                this.maxValue = attributeData.max();
             }
         }
     }

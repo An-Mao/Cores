@@ -1,18 +1,14 @@
 package dev.anye.mc.cores.am.color.scheme;
 
+import dev.anye.core.color._StateColors;
 import dev.anye.core.color.scheme._ColorScheme;
 
-public class CoralReef extends _ColorScheme {
-    @Override
-    protected void pushColor() {
-        Color c = new Color(0xFFFF6F61, 0xFFFF8A80, 0xFFFF5252);
-        addColor("border", c);
-        addColor("element_border", c);
-        c = new Color(0xFFFFE0E0, 0xFFFFCDD2, 0xFFFF8A80);
-        addColor("background", c);
-        addColor("element_background", c);
-        c = new Color(0xFF212121, 0xFF424242, 0xFF616161);
-        addColor("text", c);
-        addColor("element_text", c);
-    }
+public final class CoralReef extends _ColorScheme {
+	public CoralReef() {
+		super(
+				new _StateColors(0xFFFF6F61, 0xFFFF8A80, 0xFFFF5252),
+				new _StateColors(0xFF212121, 0xFF424242, 0xFF616161),
+				new _StateColors(0xFFFFE0E0, 0xFFFFCDD2, 0xFFFF8A80)
+		);
+	}
 }

@@ -34,8 +34,8 @@ public class DropDownListBox extends DropDownListBoxCore {
         super(x, y, w, h, pMessage);
         dt_xywh = new DT_XYWH(x,y,w,h);
         this.texture = null;
-        setTextColor(_ColorCDT.black,_ColorCDT.black,_ColorCDT.blue);
-        setBgColor(Color.LIGHT_GRAY.getRGB(),_ColorCDT.white, Color.GRAY.getRGB());
+        setTextColor(_ColorCDT.BLACK,_ColorCDT.BLACK,_ColorCDT.BLUE);
+        setBgColor(Color.LIGHT_GRAY.getRGB(),_ColorCDT.WHITE, Color.GRAY.getRGB());
         this.dataList = data;
         this.msg = pMessage;
         setLine(7);

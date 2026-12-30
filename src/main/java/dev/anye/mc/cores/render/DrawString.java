@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 
 public class DrawString {
     public static void drawString(GuiGraphics guiGraphics,String str,int x,int y){
-        drawString(guiGraphics,Minecraft.getInstance().font, str,x,y, _ColorCDT.black);
+        drawString(guiGraphics,Minecraft.getInstance().font, str,x,y, _ColorCDT.BLACK);
     }
     public static void drawString(GuiGraphics guiGraphics, Font font, String str, int x, int y, int color){
         guiGraphics.drawString(font,str,x,y,color);
@@ -23,6 +23,6 @@ public class DrawString {
         drawString(guiGraphics,Minecraft.getInstance().font,x,y,color,false,component);
     }
     public void drawString(GuiGraphics guiGraphics,int x,int y,Component component){
-        drawString(guiGraphics,Minecraft.getInstance().font,x,y,_ColorCDT.black,false,component);
+        drawString(guiGraphics,Minecraft.getInstance().font,x,y,_ColorCDT.BLACK,false,component);
     }
 }

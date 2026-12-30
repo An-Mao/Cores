@@ -1,6 +1,7 @@
 package dev.anye.mc.cores.screen.widget.simple;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.anye.core.color.IStateColor;
 import dev.anye.core.color.scheme._ColorScheme;
 import dev.anye.core.debug._DeBug;
 import dev.anye.core.math._Math;
@@ -54,15 +55,15 @@ public class SimpleListBox extends SimpleWidgetCore<SimpleListBox> {
     @Override
     public SimpleListBox setColorScheme(_ColorScheme colorScheme) {
         super.setColorScheme(colorScheme);
-        _ColorScheme.Color color = colorScheme.getColor("element_border");
-        this.elementalBorderHoverColor = color.HoverColor();
-        this.elementalBorderUsualColor = color.UsualColor();
-        color = colorScheme.getColor("element_text");
-        this.elementalTextHoverColor = color.HoverColor();
-        this.elementalTextUsualColor = color.UsualColor();
-        color = colorScheme.getColor("element_background");
-        this.elementalBackgroundHoverColor = color.HoverColor();
-        this.elementalBackgroundUsualColor = color.UsualColor();
+        IStateColor color = colorScheme.elementBorder();
+        this.elementalBorderHoverColor = color.hover().leftTopColor();
+        this.elementalBorderUsualColor = color.normal().leftTopColor();
+        color = colorScheme.elementText();
+        this.elementalTextHoverColor = color.hover().leftTopColor();
+        this.elementalTextUsualColor = color.normal().leftTopColor();
+        color = colorScheme.elementBackground();
+        this.elementalBackgroundHoverColor = color.hover().leftTopColor();
+        this.elementalBackgroundUsualColor = color.normal().leftTopColor();
         return self();
     }
 

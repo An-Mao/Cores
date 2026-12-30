@@ -32,9 +32,9 @@ public class SquareListBox extends SquareWidgetCore<SquareListBox> {
         this.elementalHeight = elementalHeight;
         this.index = -1;
         this.startIndex = 0;
-        this.bgColor = _ColorCDT.black;
-        this.textColor = _ColorCDT.white;
-        this.textSelectColor = _ColorCDT.yellow;
+        this.bgColor = _ColorCDT.BLACK;
+        this.textColor = _ColorCDT.WHITE;
+        this.textSelectColor = _ColorCDT.YELLOW;
         resetAutoSpace();
         setStrY();
     }

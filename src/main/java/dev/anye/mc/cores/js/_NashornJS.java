@@ -1,4 +1,4 @@
-package dev.anye.core.javascript;
+package dev.anye.mc.cores.js;
 
 import org.openjdk.nashorn.api.scripting.NashornScriptEngineFactory;
 

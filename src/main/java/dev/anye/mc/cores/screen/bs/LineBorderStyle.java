@@ -1,5 +1,6 @@
 package dev.anye.mc.cores.screen.bs;
 
+import dev.anye.core.color.IStateColor;
 import dev.anye.core.color.scheme._ColorScheme;
 import dev.anye.core.dt._BoundingBox;
 import net.minecraft.client.gui.GuiGraphics;
@@ -17,10 +18,10 @@ public class LineBorderStyle extends BorderStyle{
     @Override
     public void render(GuiGraphics guiGraphics, _BoundingBox boundingBox, _ColorScheme colorScheme, int mouseX, int mouseY) {
         boolean hover = isHover(boundingBox,mouseX,mouseY);
-        _ColorScheme.Color border = colorScheme.getColor(_ColorScheme.BORDER);
-        int borderColor = hover ? border.HoverColor() : border.UsualColor();
-        _ColorScheme.Color background = colorScheme.getColor(_ColorScheme.BACKGROUND);
-        int fillColor = hover ? background.HoverColor() : background.UsualColor();
+        IStateColor border = colorScheme.border();
+        int borderColor = hover ? border.hover().leftTopColor() : border.normal().leftTopColor();
+		IStateColor background = colorScheme.background();
+        int fillColor = hover ? background.hover().leftTopColor() : background.normal().leftTopColor();
         guiGraphics.fill(boundingBox.getX(),boundingBox.getY(),boundingBox.getMaxX(),boundingBox.getY() + size,borderColor);
 
         guiGraphics.fill(boundingBox.getX(),boundingBox.getMaxY() - size,boundingBox.getMaxX(),boundingBox.getMaxY(),borderColor);

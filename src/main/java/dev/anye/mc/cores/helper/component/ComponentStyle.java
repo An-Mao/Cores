@@ -1,5 +1,6 @@
 package dev.anye.mc.cores.helper.component;
 
+import dev.anye.core.color._ColorCDT;
 import dev.anye.core.math._Math;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -26,7 +27,7 @@ public class ComponentStyle extends ComponentStyleCDT{
         } else if (colorsIndex == 1) {
             return rainbow;
         }
-        return new TextColor[white];
+        return new TextColor[_ColorCDT.WHITE];
     }
     public static MutableComponent Flash(String str, long time){
         return Flash(str,1,time);

@@ -3,16 +3,16 @@ package dev.anye.mc.cores.helper.component;
 import dev.anye.core.color._ColorCDT;
 import net.minecraft.network.chat.TextColor;
 
-public class ComponentStyleCDT extends _ColorCDT {
-    public static final TextColor blackTextColor = TextColor.fromRgb(black);
-    public static final TextColor whiteTextColor = TextColor.fromRgb(white);
-    public static final TextColor redTextColor = TextColor.fromRgb(red);
-    public static final TextColor orangeTextColor = TextColor.fromRgb(orange);
-    public static final TextColor yellowTextColor = TextColor.fromRgb(yellow);
-    public static final TextColor greenTextColor = TextColor.fromRgb(green);
-    public static final TextColor cyanTextColor = TextColor.fromRgb(cyan);
-    public static final TextColor blueTextColor = TextColor.fromRgb(blue);
-    public static final TextColor violetTextColor = TextColor.fromRgb(violet);
+public class ComponentStyleCDT {
+    public static final TextColor blackTextColor = TextColor.fromRgb(_ColorCDT.BLACK);
+    public static final TextColor whiteTextColor = TextColor.fromRgb(_ColorCDT.WHITE);
+    public static final TextColor redTextColor = TextColor.fromRgb(_ColorCDT.RED);
+    public static final TextColor orangeTextColor = TextColor.fromRgb(_ColorCDT.ORANGE);
+    public static final TextColor yellowTextColor = TextColor.fromRgb(_ColorCDT.YELLOW);
+    public static final TextColor greenTextColor = TextColor.fromRgb(_ColorCDT.GREEN);
+    public static final TextColor cyanTextColor = TextColor.fromRgb(_ColorCDT.CYAN);
+    public static final TextColor blueTextColor = TextColor.fromRgb(_ColorCDT.BLUE);
+    public static final TextColor violetTextColor = TextColor.fromRgb(_ColorCDT.VIOLET);
     /**
      * rainbow（彩虹色）
      */

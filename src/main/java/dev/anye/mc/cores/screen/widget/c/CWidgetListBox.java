@@ -54,9 +54,9 @@ public class CWidgetListBox extends CWidgetBaseCore<CWidgetListBox>{
                         int elemX = boundingBox.getX() + tRowSpace + r * (elementalWidth + tRowSpace);
                         _BoundingBox eb = new _BoundingBox(elemX,elemY,elementalWidth,elementalHeight);
                         this.borderStyle.renderElement(guiGraphics,eb,colorScheme(),mouseX,mouseY);
-                        int txtColor = eTextColor.UsualColor();
+                        int txtColor = eTextColor.normal().leftTopColor();
                         if (eb.isInBox(mouseX,mouseY)) {
-                            txtColor = eTextColor.HoverColor();
+                            txtColor = eTextColor.hover().leftTopColor();
                             idex = elemIndex;
                             guiGraphics.renderTooltip(font, getData(elemIndex).getTooltip(), Optional.empty(), mouseX, mouseY);
                         }

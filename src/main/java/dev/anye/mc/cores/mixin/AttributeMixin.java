@@ -21,7 +21,7 @@ public class AttributeMixin {
     private void cores$init$fix(String pDescriptionId, double pDefaultValue, CallbackInfo ci) {
         if (MixinConfigs.EnableFixAttributes){
             AttributeData attributeData = Configs.attribute.getConfig(pDescriptionId);
-            if (attributeData != null) this.defaultValue = attributeData.getDef();
+            if (attributeData != null) this.defaultValue = attributeData.def();
         }
     }
 }

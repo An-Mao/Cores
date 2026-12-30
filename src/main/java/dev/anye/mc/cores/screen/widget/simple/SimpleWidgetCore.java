@@ -3,6 +3,7 @@ package dev.anye.mc.cores.screen.widget.simple;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import dev.anye.core.color.scheme._ColorScheme;
+import dev.anye.core.math._Arc;
 import dev.anye.core.math._Math;
 import dev.anye.mc.cores.render.DrawSector;
 import dev.anye.mc.cores.screen.widget.RenderWidgetCore;
@@ -61,9 +62,9 @@ public abstract class SimpleWidgetCore<T extends SimpleWidgetCore<T>> extends Re
     @Override
     public T setColorScheme(_ColorScheme colorScheme) {
         super.setColorScheme(colorScheme);
-        setBorderUsualColor(colorScheme.getColor("border").UsualColor());
-        setBorderHoverColor(colorScheme.getColor("border").HoverColor());
-        setBorderSelectColor(colorScheme.getColor("border").SelectColor());
+        setBorderUsualColor(colorScheme.border().normal().leftTopColor());
+        setBorderHoverColor(colorScheme.border().hover().leftTopColor());
+        setBorderSelectColor(colorScheme.border().selected().leftTopColor());
         return self();
     }
 
@@ -234,13 +235,13 @@ public abstract class SimpleWidgetCore<T extends SimpleWidgetCore<T>> extends Re
         poseStack.pushPose();
         poseStack.translate(x,y,0);
         poseStack.translate(radius, radius, 0);
-        DrawSector.draw(poseStack.last().pose(),0,radius, _Math.ARC_180,_Math.ARC_270,color);
+        DrawSector.draw(poseStack.last().pose(),0,radius, _Arc.c(180),_Arc.c(270),color);
         poseStack.translate(width-2*radius, 0, 0);
-        DrawSector.draw(poseStack.last().pose(),0,radius,_Math.ARC_270,_Math.ARC_360,color);
+        DrawSector.draw(poseStack.last().pose(),0,radius,_Arc.c(270),_Arc.c(360),color);
         poseStack.translate(0, height-2 * radius, 0);
-        DrawSector.draw(poseStack.last().pose(),0,radius,0,_Math.ARC_90,color);
+        DrawSector.draw(poseStack.last().pose(),0,radius,0,_Arc.c(90),color);
         poseStack.translate(-(width-2*radius), 0, 0);
-        DrawSector.draw(poseStack.last().pose(),0,radius,_Math.ARC_90,_Math.ARC_180,color);
+        DrawSector.draw(poseStack.last().pose(),0,radius,_Arc.c(90),_Arc.c(180),color);
         poseStack.popPose();
     }
     protected void addVertex(BufferBuilder buffer, int x, int y, int color) {

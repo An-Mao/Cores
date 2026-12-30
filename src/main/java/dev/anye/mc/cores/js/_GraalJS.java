@@ -1,4 +1,4 @@
-package dev.anye.core.javascript;
+package dev.anye.mc.cores.js;
 
 import org.graalvm.polyglot.Context;
 import org.graalvm.polyglot.Source;
@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.io.Reader;
 import java.util.Map;
 
-public class _GraalJS extends  _JavaScript<_GraalJS> {
+public class _GraalJS extends _JavaScript<_GraalJS> {
     private final Context context;
     private final Value bindings;
 

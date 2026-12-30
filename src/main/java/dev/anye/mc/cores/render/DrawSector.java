@@ -2,13 +2,15 @@ package dev.anye.mc.cores.render;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
+
+import dev.anye.core.math._Arc;
 import dev.anye.core.math._MathCDT;
 import net.minecraft.client.renderer.GameRenderer;
 import org.joml.Matrix4f;
 
 public class DrawSector {
     public static void draw(int outerRadius, double startAngle, double endAngle, int color) {
-        draw(0, outerRadius, startAngle, endAngle, color, _MathCDT.ARC);
+        draw(0, outerRadius, startAngle, endAngle, color, _Arc.ARC);
     }
 
     public static void draw(int outerRadius, double startAngle, double endAngle, int color, double arc) {
@@ -16,7 +18,7 @@ public class DrawSector {
     }
 
     public static void draw(int innerRadius, int outerRadius, double startAngle, double endAngle, int color) {
-        draw(innerRadius, outerRadius, startAngle, endAngle, color, _MathCDT.ARC);
+        draw(innerRadius, outerRadius, startAngle, endAngle, color, _Arc.ARC);
     }
 
     public static void draw(int innerRadius, int outerRadius, double startAngle, double endAngle, int color, double arc) {
@@ -45,7 +47,7 @@ public class DrawSector {
         RenderSystem.enableBlend();
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         BufferBuilder buffer = tesselator.begin(VertexFormat.Mode.TRIANGLE_STRIP, DefaultVertexFormat.POSITION_COLOR);
-        for (double a = startArc; a < endArc; a += _MathCDT.ARC) {
+        for (double a = startArc; a < endArc; a += _Arc.ARC) {
             double x2 = Math.cos(a) * outerRadius;
             double y2 = Math.sin(a) * outerRadius;
             buffer.addVertex(matrix4f, (float) x2, (float) y2, 0).setColor(color);//.endVertex();
@@ -70,7 +72,7 @@ public class DrawSector {
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         BufferBuilder buffer = tesselator.begin(VertexFormat.Mode.TRIANGLE_STRIP, DefaultVertexFormat.POSITION_COLOR);
 
-        for (double a = startArc; a < endArc; a += _MathCDT.ARC) {
+        for (double a = startArc; a < endArc; a += _Arc.ARC) {
             double x2 = Math.cos(a) * outerRadiusX;
             double y2 = Math.sin(a) * outerRadiusY;
             buffer.addVertex(matrix4f, (float) x2, (float) y2, 0).setColor(color);//.endVertex();

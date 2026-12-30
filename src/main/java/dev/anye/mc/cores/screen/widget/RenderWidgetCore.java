@@ -1,5 +1,6 @@
 package dev.anye.mc.cores.screen.widget;
 
+import dev.anye.core.color.IStateColor;
 import dev.anye.core.color.scheme._ColorScheme;
 import dev.anye.core.math._Math;
 import dev.anye.mc.cores.am.color.ColorSchemes;
@@ -19,16 +20,27 @@ import java.util.List;
 @OnlyIn(Dist.CLIENT)
 public abstract class RenderWidgetCore<T extends RenderWidgetCore<T>> extends AbstractWidget implements Renderable {
     protected Font font;
-    protected int messageWidth,singleCharacterWidth;
-    protected int textUsualColor, textHoverColor,textSelectColor, backgroundUsualColor, backgroundHoverColor, backgroundSelectColor;
-    protected _ColorScheme.Color textColor,backgroundColor,borderColor,eBorderColor,eTextColor,eBackgroundColor;
+    protected int messageWidth;
+	protected int singleCharacterWidth;
+    protected int textUsualColor;
+	protected int textHoverColor;
+	protected int textSelectColor;
+	protected int backgroundUsualColor;
+	protected int backgroundHoverColor;
+	protected int backgroundSelectColor;
+    protected IStateColor textColor;
+	protected IStateColor backgroundColor;
+	protected IStateColor borderColor;
+	protected IStateColor eBorderColor;
+	protected IStateColor eTextColor;
+	protected IStateColor eBackgroundColor;
     protected int layerZ = 1000;
     protected int halfFontLine ;
     protected List<Component> customToolTip = new ArrayList<>();
-    public RenderWidgetCore(int x,int y,int w,int h, Component pMessage) {
+    protected RenderWidgetCore(int x,int y,int w,int h, Component pMessage) {
         this(Minecraft.getInstance().font,x,y,w,h,pMessage);
     }
-    public RenderWidgetCore(Font font,int x,int y,int w,int h, Component pMessage) {
+	protected RenderWidgetCore(Font font,int x,int y,int w,int h, Component pMessage) {
         super(x, y, w, h, pMessage);
         setFont(font);
         setColorScheme(ColorSchemes.getGlobal());
@@ -40,18 +52,19 @@ public abstract class RenderWidgetCore<T extends RenderWidgetCore<T>> extends Ab
 
 
     public T setColorScheme(_ColorScheme colorScheme) {
-        textColor = colorScheme.getColor(_ColorScheme.TEXT);
-        this.textHoverColor = textColor.HoverColor();
-        this.textUsualColor = textColor.UsualColor();
-        this.textSelectColor = textColor.SelectColor();
-        backgroundColor = colorScheme.getColor(_ColorScheme.BACKGROUND);
-        this.backgroundHoverColor = backgroundColor.HoverColor();
-        this.backgroundUsualColor = backgroundColor.UsualColor();
-        this.backgroundSelectColor = backgroundColor.SelectColor();
-        this.borderColor = colorScheme.getColor(_ColorScheme.BORDER);
-        this.eBorderColor = colorScheme.getColor(_ColorScheme.ELEMENT_BORDER);
-        this.eTextColor = colorScheme.getColor(_ColorScheme.ELEMENT_TEXT);
-        this.eBackgroundColor = colorScheme.getColor(_ColorScheme.ELEMENT_BACKGROUND);
+        textColor = colorScheme.text();
+        this.textHoverColor = textColor.hover().leftTopColor();
+        this.textUsualColor = textColor.normal().leftTopColor();
+        this.textSelectColor = textColor.selected().leftTopColor();
+        backgroundColor = colorScheme.background();
+        this.backgroundHoverColor = backgroundColor.hover().leftTopColor();
+        this.backgroundUsualColor = backgroundColor.normal().leftTopColor();
+        this.backgroundSelectColor = backgroundColor.selected().leftTopColor();
+
+        this.borderColor = colorScheme.border();
+        this.eBorderColor = colorScheme.elementBorder();
+        this.eTextColor = colorScheme.elementText();
+        this.eBackgroundColor = colorScheme.elementBackground();
         return self();
     }
     protected T self(){

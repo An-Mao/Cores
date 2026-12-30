@@ -51,8 +51,8 @@ public class SimpleDropDownSelectBox extends SimpleWidgetCore<SimpleDropDownSele
     @Override
     public SimpleDropDownSelectBox setColorScheme(_ColorScheme colorScheme) {
         super.setColorScheme(colorScheme);
-        setBackgroundSelectColor(colorScheme.getSelectColor("element_background"));
-        setTextSelectColor(colorScheme.getSelectColor("element_text"));
+        setBackgroundSelectColor(colorScheme.elementBackground().selected().leftTopColor());
+        setTextSelectColor(colorScheme.elementText().selected().leftTopColor());
         return self();
     }
 

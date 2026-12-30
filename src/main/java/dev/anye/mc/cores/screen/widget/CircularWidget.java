@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.anye.core.debug._DeBug;
 import dev.anye.core.math._Math;
+import dev.anye.core.math._MathCDT;
 import dev.anye.mc.cores.render.DrawSector;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -91,7 +92,7 @@ public class CircularWidget extends RenderWidgetCore<CircularWidget> {
     public void setSectors(int sectors) {
         this.sectors = sectors;
         setFanAngle(360d / sectors);
-        setFanArc(_Math.TWICE_PI / sectors);
+        setFanArc(_MathCDT.TWICE_PI / sectors);
     }
 
     public void setInnerRadius(int innerRadius) {
@@ -167,7 +168,7 @@ public class CircularWidget extends RenderWidgetCore<CircularWidget> {
             int centerX = getX() , centerY = getY();
             double angle = Math.atan2(mouseY - centerY, mouseX - centerX) + halfFanArc;
             if (angle < 0) {
-                angle += _Math.TWICE_PI;
+                angle += _MathCDT.TWICE_PI;
             }
             for (int i = 0; i < sectors; i++) {
                 int sIndex = startIndex + i;

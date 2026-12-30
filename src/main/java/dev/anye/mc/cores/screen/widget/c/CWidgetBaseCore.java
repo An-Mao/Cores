@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 
 public abstract class CWidgetBaseCore<T extends CWidgetBaseCore<T>> extends RenderWidgetCore<T> {
     protected final _BoundingBox boundingBox;
-    protected _BoundingBox contentBox;
+    protected _BoundingBox contentBox = new _BoundingBox(0,0,0,0);
     protected final BorderStyle borderStyle;
     public CWidgetBaseCore(_BoundingBox boundingBox,BorderStyle borderStyle, Component pMessage) {
         super(boundingBox.getX(), boundingBox.getY(), boundingBox.getW(), boundingBox.getH(), pMessage);

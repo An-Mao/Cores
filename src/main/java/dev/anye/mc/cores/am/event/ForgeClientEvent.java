@@ -49,7 +49,7 @@ public class ForgeClientEvent {
         LocalPlayer player = minecraft.player;
         if (player != null){
             Multimap<Holder<Attribute>, AttributeModifier> modifiers = ItemHelper.getAttributeModifiers(player.getMainHandItem(), EquipmentSlot.MAINHAND);
-            System.out.println(modifiers);
+            //System.out.println(modifiers);
         }
     }
 }

@@ -14,14 +14,18 @@ jarJar.enable()
 version = mod_version
 group = mod_group_id
 
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
 repositories {
     mavenLocal()
     flatDir {
         dirs 'libs'
     }
     maven {
-        name = "AnYe"
-        url = "https://maven.anye.dev/releases/"
+        name = 'AnYe'
+        url = uri("https://repo.anye.dev/public/maven")
     }
 }
 
@@ -69,6 +73,8 @@ configurations {
 
 dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
+    compileOnly "org.openjdk.nashorn:nashorn-core:15.4"
+    compileOnly "net.java.dev.jna:jna-platform:5.15.0"
 
     /*
     implementation("org.ow2.asm:asm:9.7") // 或者你想要使用的版本
@@ -80,7 +86,8 @@ dependencies {
      */
     //libraries("dev.anye:core:${core_version}-mc")
     libraries jarJar(group:'dev.anye', name:'core', version:"[${core_version},)")
-    implementation "dev.anye.mc:graaljs:1.21.x-24.2.1-1-Neo-all"
+    compileOnly "dev.anye.mc:graaljs:1.21.x-24.2.1-1-Neo-all"
+    //compileOnly 'org.openjdk.nashorn:nashorn-core:15.4'
 }
 
 /*
@@ -136,17 +143,28 @@ tasks.withType(ProcessResources).configureEach {
     }
 }
 
+
 publishing {
     publications {
-        register('mavenJava', MavenPublication) {
+        mavenJava(MavenPublication) {
             from components.java
+            groupId = project.group.toString()
+            artifactId = mod_id
+            version = project.version.toString()
         }
     }
     repositories {
         maven {
-            url "file://${project.projectDir}/repo"
+            name = 'LocalDir'
+            url = layout.buildDirectory.dir('repo')
         }
     }
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.addBooleanOption('Xdoclint:none', true)
 }
 
 tasks.withType(JavaCompile).configureEach {

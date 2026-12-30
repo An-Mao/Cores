@@ -22,7 +22,7 @@ public class SettingScreen extends Screen {
     CWidgetDropDownSelectBox colorSelectBox;
     CWidgetButton saveButton;
     public SettingScreen( ) {
-        super(Component.translatable("screen."+ Cores.MOD_ID+".settings.title"));
+        super(Component.translatable("screen."+ Cores.MOD_ID +".settings.title"));
     }
 
     @Override
@@ -30,10 +30,10 @@ public class SettingScreen extends Screen {
         super.init();
         int x = this.width / 2, y = this.height / 2;
 
-        saveButton = new CWidgetButton(new _BoundingBox(x - 32, this.height - 64, 64, 16),BorderStyles.DEFAULT, Component.translatable("screen."+ Cores.MOD_ID+".settings.button.save"),this::save);
+        saveButton = new CWidgetButton(new _BoundingBox(x - 32, this.height - 64, 64, 16),BorderStyles.DEFAULT, Component.translatable("screen."+ Cores.MOD_ID +".settings.button.save"),this::save);
         addRenderableWidget(saveButton);
 
-        CWidgetLabel label = new CWidgetLabel(new _BoundingBox(16, 16,16,16),BorderStyles.DEFAULT, Component.translatable("screen."+ Cores.MOD_ID+".settings.label.select_color"));
+        CWidgetLabel label = new CWidgetLabel(new _BoundingBox(16, 16,16,16),BorderStyles.DEFAULT, Component.translatable("screen."+ Cores.MOD_ID +".settings.label.select_color"));
         addRenderableWidget(label);
 
         colorSelectBox = new CWidgetDropDownSelectBox(new _BoundingBox(label.getX()+label.getWidth()+5,label.getY(), 80, 16), BorderStyles.DEFAULT, ColorSchemeRegister.getSchemeComponent(ColorSchemes.getGlobal()),7,true,getRegColor());
@@ -64,7 +64,7 @@ public class SettingScreen extends Screen {
             if (d.getValue() instanceof _ColorScheme colorScheme){
                 String key = ColorSchemeRegister.REGISTRY.getKey(colorScheme).toString();
                 //System.out.println("key:"+key);
-                ColorConfig.instance.getDatas().setColorScheme(key);
+                ColorConfig.instance.update(colorConfigData -> colorConfigData.setColorScheme(key));
                 ColorConfig.instance.save();
                 ColorSchemes.setGlobal(colorScheme);
                 if (this.minecraft != null) {
