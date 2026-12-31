@@ -86,7 +86,7 @@ dependencies {
      */
     //libraries("dev.anye:core:${core_version}-mc")
     libraries jarJar(group:'dev.anye', name:'core', version:"[${core_version},)")
-    compileOnly "dev.anye.mc:graaljs:1.21.x-24.2.1-1-Neo-all"
+    compileOnly "dev.anye.mc:graaljs:1.21.x-24.2.1-1-Neo:all"
     //compileOnly 'org.openjdk.nashorn:nashorn-core:15.4'
 }
 
