@@ -120,8 +120,6 @@ jarJar {
 
 
 
-
-
 tasks.withType(ProcessResources).configureEach {
     var replaceProperties = [
             minecraft_version      : minecraft_version,
