@@ -74,7 +74,7 @@ jobs:
         uses: Kira-NT/mc-publish@v3
         with:    
           version-type: release
-          environment: client
+          environment: client | server
           changelog: |
             Automated release: ${{ steps.version.outputs.version }}
 
